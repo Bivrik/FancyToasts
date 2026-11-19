@@ -6,7 +6,6 @@ import net.bivrik.fancytoasts.client.toast.Phase;
 import net.bivrik.fancytoasts.core.Easing;
 import net.bivrik.fancytoasts.platform.utility.GuiContext;
 import net.minecraft.advancements.Advancement;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.FormattedCharSequence;
@@ -18,14 +17,14 @@ public class StandardAnimation extends FancyToastAnimation {
     private final Phase TEXT_PHASE = new Phase(20, 40);
 
     private final int FADE_OUT_DURATION = 40;
-    private final int DURATION = 110 + FADE_OUT_DURATION;
-    private final Phase FADE_OUT_PHASE = new Phase(FADE_OUT_DURATION, DURATION - FADE_OUT_DURATION);
+    private Phase FADE_OUT_PHASE;
 
     @Override
     public void setup(AnimationSetup setup, Advancement advancement, GeneralConfigData generalConfig, Font font, int toastWidth, int toastHeight) {
         super.setup(setup, advancement, generalConfig, font, toastWidth, toastHeight);
 
         setLines(this.display.getAnnouncement(), this.display.getTitle());
+        FADE_OUT_PHASE = new Phase(FADE_OUT_DURATION, getDuration() - FADE_OUT_DURATION);
     }
 
     @Override
@@ -103,10 +102,10 @@ public class StandardAnimation extends FancyToastAnimation {
         int descriptionColorARGB = getDescriptionColor(alpha).getARGB();
 
         if (descriptionLines.size() == 1) {
-            guiGraphics.drawCenteredString(this.font, descriptionLines.get(0), centerToastX, 42, descriptionColorARGB);
+            guiGraphics.drawCenteredString(this.font, descriptionLines.getFirst(), centerToastX, 42, descriptionColorARGB);
         } else {
             int lineHeight = 38;
-            guiGraphics.drawCenteredString(this.font, descriptionLines.get(0), centerToastX, lineHeight, descriptionColorARGB);
+            guiGraphics.drawCenteredString(this.font, descriptionLines.getFirst(), centerToastX, lineHeight, descriptionColorARGB);
 
             lineHeight += 9;
             FormattedCharSequence secondLine;
@@ -120,8 +119,8 @@ public class StandardAnimation extends FancyToastAnimation {
     }
 
     @Override
-    public int getDuration() {
-        return DURATION;
+    public int getAnimationDuration() {
+        return 110 + FADE_OUT_DURATION;
     }
 
     @Override
