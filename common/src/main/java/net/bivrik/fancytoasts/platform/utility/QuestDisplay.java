@@ -1,10 +1,10 @@
 package net.bivrik.fancytoasts.platform.utility;
 
-import java.util.List;
-
 import net.bivrik.fancytoasts.core.Color;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.List;
 
 public class QuestDisplay extends AdvancementDisplay {
     private final List<ItemStack> icons;

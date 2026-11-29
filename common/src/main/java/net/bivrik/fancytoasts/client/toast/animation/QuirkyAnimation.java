@@ -1,7 +1,5 @@
 package net.bivrik.fancytoasts.client.toast.animation;
 
-import java.util.Random;
-
 import net.bivrik.fancytoasts.client.config.data.GeneralConfigData;
 import net.bivrik.fancytoasts.client.toast.AnimationSetup;
 import net.bivrik.fancytoasts.client.toast.Phase;
@@ -11,6 +9,8 @@ import net.minecraft.advancements.Advancement;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.FormattedCharSequence;
+
+import java.util.Random;
 
 public class QuirkyAnimation extends FancyToastAnimation {
     private final Phase ICON_APPEARANCE = new Phase(2000, 0);

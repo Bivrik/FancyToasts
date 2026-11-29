@@ -1,20 +1,20 @@
 package net.bivrik.fancytoasts.client.config.data;
 
-import java.util.EnumMap;
-import java.util.Map;
-import java.util.Objects;
-
 import net.bivrik.fancytoasts.client.config.ConfigHandler;
 import net.bivrik.fancytoasts.client.registry.AnimationRegistry;
 import net.bivrik.fancytoasts.client.registry.TextureRegistry;
 import net.bivrik.fancytoasts.core.Constants;
-import net.bivrik.fancytoasts.platform.utility.QuestType;
 import net.bivrik.fancytoasts.platform.utility.FancyAdvancementType;
+import net.bivrik.fancytoasts.platform.utility.QuestType;
 import net.bivrik.fancytoasts.utility.DefaultLocations;
 import net.bivrik.fancytoasts.utility.file.Paths;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
+
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.Objects;
 
 public class ToastConfigData extends ConfigData {
     private static final int VERSION = Constants.ConfigVersions.TOAST;

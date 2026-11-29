@@ -1,18 +1,12 @@
 package net.bivrik.fancytoasts.client.config.data;
 
-import java.util.ArrayList;
-import java.util.EnumMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
-
 import net.bivrik.fancytoasts.core.Constants;
-import net.bivrik.fancytoasts.platform.utility.QuestType;
 import net.bivrik.fancytoasts.platform.utility.FancyAdvancementType;
+import net.bivrik.fancytoasts.platform.utility.QuestType;
 import net.bivrik.fancytoasts.utility.file.Paths;
 import net.minecraft.resources.ResourceLocation;
+
+import java.util.*;
 
 public class ToastsFilteringData extends ConfigData {
     private static final int VERSION = Constants.ConfigVersions.TOAST_FILTERING;

@@ -1,17 +1,16 @@
 package net.bivrik.fancytoasts.platform.utility;
 
 import net.bivrik.fancytoasts.client.config.data.ToastConfigData;
-import net.minecraft.advancements.Advancement;
-import net.minecraft.resources.ResourceLocation;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
 import net.bivrik.fancytoasts.client.config.data.ToastsFilteringData;
 import net.bivrik.fancytoasts.client.toast.IAdvancementAccessor;
 import net.bivrik.fancytoasts.core.manager.FancyToastManager;
 import net.bivrik.fancytoasts.platform.Services;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.client.gui.components.toasts.AdvancementToast;
 import net.minecraft.client.gui.components.toasts.Toast;
+import net.minecraft.resources.ResourceLocation;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 public record ToastHandler(ToastsFilteringData filteringData, ToastConfigData toastData, FancyToastManager fancyToastManager) {
     public void handleAdvancementToast(AdvancementToast advancementToast, CallbackInfo info) {
