@@ -102,10 +102,10 @@ public class StandardAnimation extends FancyToastAnimation {
         int descriptionColorARGB = getDescriptionColor(alpha).getARGB();
 
         if (descriptionLines.size() == 1) {
-            guiGraphics.drawCenteredString(this.font, descriptionLines.getFirst(), centerToastX, 42, descriptionColorARGB);
+            guiGraphics.drawCenteredString(this.font, descriptionLines.get(0), centerToastX, 42, descriptionColorARGB);
         } else {
             int lineHeight = 38;
-            guiGraphics.drawCenteredString(this.font, descriptionLines.getFirst(), centerToastX, lineHeight, descriptionColorARGB);
+            guiGraphics.drawCenteredString(this.font, descriptionLines.get(0), centerToastX, lineHeight, descriptionColorARGB);
 
             lineHeight += 9;
             FormattedCharSequence secondLine;

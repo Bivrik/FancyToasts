@@ -59,7 +59,7 @@ public class GameRendererMixin {
         }
 
         FancyToastManager toastManager = fancyToasts.getFancyToastManager();
-        if (!toastManager.shouldRenderBehind()) {
+        if (toastManager.shouldRenderBehind()) {
             toastManager.update();
             toastManager.render(graphics);
         }
