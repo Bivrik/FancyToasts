@@ -66,7 +66,7 @@ public class FancyToastManager {
     public void update() {
         if (isShowingToast()) {
             if (generalConfigData.isJadeHiding() && Services.JADE.isEnabled()) {
-                Services.JADE.tryEnable();
+                Services.JADE.tryDisable();
             }
 
             currentToast.update();
@@ -110,7 +110,10 @@ public class FancyToastManager {
     }
 
     public void clear() {
-        toasts.clear();
+        FancyAdvancementToast toast;
+        while ((toast = toasts.pollFirst()) != null) {
+            toast.dispose();
+        }
         customTextureManager.clear();
         removeCurrentToast();
 
@@ -125,8 +128,12 @@ public class FancyToastManager {
     }
 
     private void removeCurrentToast() {
-        customTextureManager.removeBeingUsed(currentToast);
+        FancyAdvancementToast toast = currentToast;
         currentToast = null;
+        if (toast != null) {
+            toast.dispose();
+            customTextureManager.removeBeingUsed(toast);
+        }
     }
 
     public boolean isShowingToast() {
