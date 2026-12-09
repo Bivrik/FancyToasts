@@ -23,7 +23,8 @@ public class GuiGraphicsMixin {
             )
     )
     private void redirectRenderText(ClientTooltipComponent instance, Font font, int x, int y, Matrix4f matrix, MultiBufferSource.BufferSource bufferSource) {
-        if (FancyToasts.getInstance().getFancyToastManager().isShowingToast()) {
+        FancyToasts fancyToasts = FancyToasts.getInstance();
+        if (fancyToasts.isMinecraftFinishedLoading() && fancyToasts.getFancyToastManager().isShowingToast()) {
             if (instance instanceof ClientTextTooltip clientTextTooltip) {
                 GuiGraphics guiGraphics = (GuiGraphics) (Object) this;
                 FormattedCharSequence text = ((IClientTextTooltipAccessor) clientTextTooltip).getText();
