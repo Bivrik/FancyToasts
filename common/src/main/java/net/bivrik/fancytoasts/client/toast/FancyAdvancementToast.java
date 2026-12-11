@@ -16,11 +16,11 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
 import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class FancyAdvancementToast {
     private static final int WIDTH = 162;
     private static final int HEIGHT = 70;
-    private static final Random RANDOM = new Random();
 
     private final GeneralConfigData generalConfig;
     private final SoundManager soundManager;
@@ -109,7 +109,7 @@ public class FancyAdvancementToast {
         float pitch = 1.0f;
         float pitchRandomness = generalConfig.getPitchRandomness();
         if (pitchRandomness != 0.0f) {
-            pitch = RANDOM.nextFloat(pitch - pitchRandomness, pitch + pitchRandomness);
+            pitch = ThreadLocalRandom.current().nextFloat(pitch - pitchRandomness, pitch + pitchRandomness);
         }
         soundManager.play(UiSoundInstance.create(sound, volume, pitch));
         playedSoundsCount++;
