@@ -30,7 +30,7 @@ You can download it from [CurseForge](https://www.curseforge.com/minecraft/mc-mo
 
 # Features
 
-## Visual settings 🖼️
+## Visual settings 
 
 It has a wide variety of textures and animations, which are the main visual settings. Currently, there are 8 textures and 4 animations, which can be combined into 32 unique patterns to better match player's mood, playstyle, and vibe!
 
@@ -52,13 +52,13 @@ It has a wide variety of textures and animations, which are the main visual sett
 * Quirky
 * Old-Like
 
-## Custom Textures 🤪
+## Custom Textures
 
 It supports custom textures, which can be loaded through data-driven system. You can use textures from friends, modpacks, or even create your own!
 
 In case of creating your own, you would want to follow [Custom Textures Guide](https://github.com/Bivrik/FancyToasts/wiki/Custom-Texture-Guide). It's almost as easy as just drawing a texture. With this, possibilities of customization are endless! If you just want to add existing textures from wherever, check out [Using Custom Textures Guide](https://github.com/Bivrik/FancyToasts/wiki/Custom-Texture-Guide#using).
 
-## Flexible Settings ✨
+## Flexible Settings
 
 I really care about players convenience. Because of that, it adds new polished menus for configuration, that are built to minimize friction between creativity and monotony. Especially when there are large amount of options to configure and adjust to your liking.
 
@@ -73,7 +73,7 @@ I really care about players convenience. Because of that, it adds new polished m
 * Animation speed
 * Advancement toasts filtering (based on their resource location)
 
-## Version Support 📋
+## Version Support
 
 I plan to port Fancy Toasts to as many versions as possible, but not every of them would get constant updates. Therefore, currently supported versions are:
 
@@ -89,7 +89,7 @@ I plan to port Fancy Toasts to as many versions as possible, but not every of th
 
 Developing anything is never an easy job. Therefore, if you like my mods, play with them, and you would want to support me, hear my thoughts, or even see devlogs, then visit my [Boosty Blog](https://boosty.to/bivrik). Whether it's a follow, one-time donation or a subscription - I will be very grateful!
 
-## Languages 🌍
+## Languages 
 
 | Language              | Key     | Made By              |
 |-----------------------|---------|----------------------|
@@ -102,7 +102,7 @@ Developing anything is never an easy job. Therefore, if you like my mods, play w
 | Chinese (traditional) | `zh_tw` | ChaTian, Gao Xinyang |
 | Japanese              | `ja_jp` | PExPE3               |
 
-## Plans 📜
+## Plans 
 
 * More animations (goal: 4/5)
 * More textures (goal: 8/10)
