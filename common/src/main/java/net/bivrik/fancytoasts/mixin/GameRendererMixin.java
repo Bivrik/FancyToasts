@@ -28,15 +28,14 @@ public class GameRendererMixin {
                                  boolean isGameFinishedLoading, int mouseX, int mouseY, Window window,
                                  Matrix4f matrix, Matrix4fStack stack, GuiGraphics graphics) {
         FancyToasts fancyToasts = FancyToasts.getInstance();
-
         if (!fancyToasts.isMinecraftFinishedLoading()) {
             return;
         }
 
-        FancyToastManager toastManager = fancyToasts.getFancyToastManager();
-        if (toastManager.shouldRenderBehind()) {
-            toastManager.update();
-            toastManager.render(graphics);
+        FancyToastManager manager = fancyToasts.getFancyToastManager();
+        if (manager.shouldRenderBehind()) {
+            manager.update();
+            manager.render(graphics);
         }
     }
 
@@ -52,15 +51,14 @@ public class GameRendererMixin {
                                 boolean isGameFinishedLoading, int mouseX, int mouseY, Window window,
                                 Matrix4f matrix, Matrix4fStack stack, GuiGraphics graphics) {
         FancyToasts fancyToasts = FancyToasts.getInstance();
-
         if (!fancyToasts.isMinecraftFinishedLoading()) {
             return;
         }
 
-        FancyToastManager toastManager = fancyToasts.getFancyToastManager();
-        if (!toastManager.shouldRenderBehind()) {
-            toastManager.update();
-            toastManager.render(graphics);
+        FancyToastManager manager = fancyToasts.getFancyToastManager();
+        if (!manager.shouldRenderBehind()) {
+            manager.update();
+            manager.render(graphics);
         }
     }
 }

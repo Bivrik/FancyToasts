@@ -13,10 +13,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class BossHealthOverlayMixin {
     @Inject(at = @At("HEAD"), method = "render", cancellable = true)
     private void onRender(GuiGraphics guiGraphics, CallbackInfo info) {
-        FancyToasts fancyToasts =  FancyToasts.getInstance();
-        FancyToastManager fancyToastManager = fancyToasts.getFancyToastManager();
+        FancyToasts fancyToasts = FancyToasts.getInstance();
+        if (!fancyToasts.isMinecraftFinishedLoading()) {
+            return;
+        }
+
         boolean shouldHide = fancyToasts.getConfigManager().getGeneralConfigData().isBossBarHiding();
-        if (fancyToastManager.shouldRender() && shouldHide) {
+        if (fancyToasts.getFancyToastManager().shouldRender() && shouldHide) {
             info.cancel();
         }
     }
