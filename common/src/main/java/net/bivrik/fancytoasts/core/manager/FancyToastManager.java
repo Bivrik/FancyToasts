@@ -83,7 +83,7 @@ public class FancyToastManager {
         }
 
         if (!toasts.isEmpty()) {
-            FancyAdvancementToast nextToast = toasts.pollFirst();
+            FancyAdvancementToast nextToast = toasts.poll();
             if (nextToast != null) {
                 currentToast = nextToast;
             }
@@ -110,7 +110,12 @@ public class FancyToastManager {
     }
 
     public void clear() {
-        toasts.clear();
+        while (!toasts.isEmpty()) {
+            var nextToast = toasts.poll();
+            if (nextToast != null) {
+                nextToast.kill();
+            }
+        }
         customTextureManager.clear();
         removeCurrentToast();
 
@@ -125,7 +130,12 @@ public class FancyToastManager {
     }
 
     private void removeCurrentToast() {
+        if (currentToast == null) {
+            return;
+        }
+
         customTextureManager.removeBeingUsed(currentToast);
+        currentToast.kill();
         currentToast = null;
     }
 

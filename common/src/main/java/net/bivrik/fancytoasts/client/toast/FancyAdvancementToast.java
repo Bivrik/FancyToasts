@@ -88,9 +88,13 @@ public class FancyAdvancementToast {
         lifetimeMs += deltaMs * generalConfig.getAnimationSpeed();
 
         if (lifetimeMs > animation.getDuration()) {
-            animation.unsubscribeFromGeneralConfigDataEvent();
-            isDead = true;
+            kill();
         }
+    }
+
+    public void kill() {
+        isDead = true;
+        animation.unsubscribeFromGeneralConfigDataEvent();
     }
 
     public void render(GuiGraphics graphics) {
