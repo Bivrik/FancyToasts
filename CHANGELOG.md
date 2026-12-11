@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.1
+### Fixes
+* Jade not being hidden when the setting is turned on while the toast is shown (found by rianfalltwilight-lab)
+* Removed and possible NullPointerExceptions during early loading stage (found by rianfalltwilight-lab)
+* Prevented event listeners leaking (found by rianfalltwilight-lab)
+
 ## 1.6.0
 ### Features
 * Ability to change duration of toast being displayed on the screen x0.5 - x5.0 (suggested by AGOAwakened)
