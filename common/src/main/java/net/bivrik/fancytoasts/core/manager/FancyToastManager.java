@@ -66,7 +66,7 @@ public class FancyToastManager {
     public void update() {
         if (isShowingToast()) {
             if (generalConfigData.isJadeHiding() && Services.JADE.isEnabled()) {
-                Services.JADE.tryEnable();
+                Services.JADE.tryDisable();
             }
 
             currentToast.update();
